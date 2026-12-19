@@ -257,10 +257,25 @@ assert.equal(
   )?.length,
   2,
 );
+assert.equal(
+  esIndex.match(/<button type="submit">Recibir novedades<\/button>/g)?.length,
+  2,
+  "es/index.html must use Recibir novedades on both email forms, matching the English Get updates pair.",
+);
+assert.doesNotMatch(
+  esIndex,
+  /Join the waitlist/,
+  "es/index.html still says Join the waitlist. Use Recibir novedades on both forms.",
+);
 assert.match(esIndex, /src="\/badges\/descargalo-en-el-app-store\.svg"/);
 assert.match(esIndex, /alt="Descárgalo en el App Store"/);
 assert.doesNotMatch(esIndex, /download-on-the-app-store\.svg/);
 assert.doesNotMatch(esIndex, /Coming soon/i);
+assert.doesNotMatch(
+  esIndex,
+  /Coming to the App Store/i,
+  "es/index.html still says Coming to the App Store. The app is available now.",
+);
 assert.doesNotMatch(esIndex, /navigator\.language/);
 assert.match(esIndex, /aria-label="Idioma"/);
 assert.match(esPrivacy, /href="\.\.\/privacy\/"/);
@@ -325,6 +340,28 @@ assert.match(
   pagesWorkflow,
   /npm run check/,
   "Run npm run check in .github/workflows/pages.yml so copy and waitlist checks fail CI, not only a local run.",
+);
+
+const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+assert.doesNotMatch(
+  readme,
+  /Coming-soon/i,
+  "README still calls this a coming-soon site. Describe the live App Store site at anagraphetech.com.",
+);
+assert.doesNotMatch(
+  readme,
+  /not deployed/i,
+  "README says the site is not deployed. GitHub Pages publishes dist/ from .github/workflows/pages.yml.",
+);
+assert.doesNotMatch(
+  readme,
+  /Deploy later/,
+  "README still says Deploy later. Document the GitHub Pages workflow that already publishes the site.",
+);
+assert.doesNotMatch(
+  indexHtml,
+  /Join the waitlist/,
+  "index.html still says Join the waitlist. Use Get updates on both email forms.",
 );
 
 console.log("check ok");
