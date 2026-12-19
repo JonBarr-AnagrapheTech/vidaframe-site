@@ -317,4 +317,14 @@ assert.match(waitlistSource, /Ya estás en la lista/);
 assert.doesNotMatch(clockSource, /navigator\.language/);
 assert.doesNotMatch(waitlistSource, /navigator\.language/);
 
+const pagesWorkflow = readFileSync(
+  new URL("../.github/workflows/pages.yml", import.meta.url),
+  "utf8",
+);
+assert.match(
+  pagesWorkflow,
+  /npm run check/,
+  "Run npm run check in .github/workflows/pages.yml so copy and waitlist checks fail CI, not only a local run.",
+);
+
 console.log("check ok");
