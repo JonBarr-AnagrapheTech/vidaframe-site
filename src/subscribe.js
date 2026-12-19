@@ -42,7 +42,6 @@ export async function interpretSubscribeResponse(response) {
       if (response.ok) return { outcome: "success" };
       return { outcome: "error", message: messageFromPayload(data) };
     } catch {
-      // Fall through and treat the body as HTML.
     }
   }
 

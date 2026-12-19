@@ -364,4 +364,32 @@ assert.doesNotMatch(
   "index.html still says Join the waitlist. Use Get updates on both email forms.",
 );
 
+const siteConfig = readFileSync(new URL("../site.config.js", import.meta.url), "utf8");
+const subscribeSource = readFileSync(new URL("../src/subscribe.js", import.meta.url), "utf8");
+assert.doesNotMatch(
+  indexHtml,
+  /Waitlist action is injected/,
+  "Delete the waitlist injection comment in index.html. Vite replaces __BUTTONDOWN_SUBSCRIBE_URL__ from BUTTONDOWN_USERNAME in site.config.js.",
+);
+assert.doesNotMatch(
+  esIndex,
+  /Waitlist action is injected/,
+  "Delete the waitlist injection comment in es/index.html. Vite replaces __BUTTONDOWN_SUBSCRIBE_URL__ from BUTTONDOWN_USERNAME in site.config.js.",
+);
+assert.doesNotMatch(
+  subscribeSource,
+  /Fall through and treat the body as HTML/,
+  "Delete the subscribe.js comment that restates the JSON parse fallback.",
+);
+assert.doesNotMatch(
+  viteConfig,
+  /Directory indexes/,
+  "Delete the vite.config.js comment that restates the HTML inputs. Keep privacy/index.html, support/index.html, and the Spanish pages in build.rollupOptions.input.",
+);
+assert.doesNotMatch(
+  siteConfig,
+  /embed-subscribe/,
+  "Keep BUTTONDOWN_USERNAME as the only Buttondown setting in site.config.js. Vite builds the subscribe URL from that constant.",
+);
+
 console.log("check ok");
