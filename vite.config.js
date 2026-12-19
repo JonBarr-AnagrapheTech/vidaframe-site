@@ -22,7 +22,6 @@ export default defineConfig({
   plugins: [buttondownConfig()],
   build: {
     rollupOptions: {
-      // Directory indexes, so GitHub Pages serves /privacy, /support, and /es/.
       input: {
         main: resolve(root, "index.html"),
         privacy: resolve(root, "privacy/index.html"),
